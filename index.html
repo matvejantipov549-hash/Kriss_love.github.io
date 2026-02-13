@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>День всех влюблённых 💖</title>
+  <style>
+    /* Общие стили */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 500px;
+      opacity: 1;
+      transition: opacity 0.4s ease;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    p {
+      font-size: 1.4rem;
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+
+    .question {
+      font-size: 1.3rem;
+      margin: 1.5rem 0;
+    }
+
+    button {
+      background-color: #ff6b9d;
+      color: white;
+      border: none;
+      padding: 14px 30px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    button:hover,
+    button:focus {
+      background-color: #ff528f;
+      transform: scale(1.03);
+    }
+
+    .footer {
+      margin-top: 2rem;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.85);
+    }
+
+    /* Адаптация под iPhone 14 */
+    max-width: 430px {
+      h1 {
+        font-size: 1.9rem;
+      }
+      p {
+        font-size: 1.25rem;
+      }
+      .question {
+        font-size: 1.2rem;
+      }
+      button {
+        padding: 12px 26px;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Главный экран -->
+  <div id="screen1" class="screen">
+    <h1>Поздравляю с днём всех влюблённых — Моя любовь 💖</h1>
+    <p>твоя валентинка</p>
+    <div class="question">Хочешь открыть валентинку?</div>
+    <button onclick="openValentine()">Да, открыть</button>
+  </div>
+
+  <!-- Второй экран -->
+  <div id="screen2" class="screen hidden">
+    <h1>Поздравляю 🥳
+Ты нашла свою валентинку 💋</h1>
+    <p>
+      Пусть каждый твой день будет наполнен теплом, улыбками и любовью.
+
+      Ты — самое ценное, что есть в моей жизни. С Днём святого Валентина, моя радость! ❤️
+    </p>
+    <div class="footer">сделано руками программиста ☺️</div>
+  </div>
+
+  <script>
+    function openValentine() {
+      const screen1 = document.getElementById('screen1');
+      const screen2 = document.getElementById('screen2');
+
+      // Плавное исчезновение первого экрана
+      screen1.style.opacity = '0';
+      setTimeout(() => {
+        screen1.classList.add('hidden');
+        screen2.classList.remove('hidden');
+        // Плавное появление второго экрана
+        screen2.style.opacity = '0';
+        setTimeout(() => {
+          screen2.style.opacity = '1';
+        }, 50);
+      }, 400);
+    }
+  </script>
+
+</body>
+</html>
